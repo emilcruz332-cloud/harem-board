@@ -1,0 +1,2 @@
+<!DOCTYPE html><meta charset=utf-8><title>check</title><p id=f>fetch: waiting</p><p id=i>img: waiting</p><iframe id=x src="https://mudae.net/character/7321838/Pingtsi" width=500 height=400></iframe>
+<script>fetch('https://mudae.net/character/7321838/Pingtsi').then(r=>r.text()).then(t=>f.textContent='fetch: ok '+t.length+' '+(t.match(/uploads\/[^"' ]+/g)||[]).slice(0,3)).catch(e=>f.textContent='fetch: blocked '+e)</script>
