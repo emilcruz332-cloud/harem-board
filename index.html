@@ -37,8 +37,8 @@ header p{margin:8px 0 0;max-width:60ch}
 <style>
 .wall{padding-block:20px 32px}
 .bar{justify-content:space-between;margin-bottom:12px}.bar h2{font-size:24px}
-#list{margin:0 0 16px;background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:14px}
-#list textarea{min-height:150px;margin:6px 0 10px}#list p{margin:0 0 10px}
+.box{margin:0 0 16px;background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:14px}
+#list textarea{min-height:150px;margin:6px 0 10px}.box p{margin:0 0 10px}
 .find{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:6px}.find input{grid-column:1/-1}
 @media(min-width:700px){.find{grid-template-columns:minmax(0,1fr) 170px 190px}.find input{grid-column:auto}}
 .nav{position:sticky;top:0;z-index:3;background:var(--bg);padding-block:8px;margin-bottom:8px;border-bottom:2px solid var(--ink)}
@@ -66,10 +66,11 @@ header p{margin:8px 0 0;max-width:60ch}
 #more{margin-top:16px;width:100%}
 </style>
 <main class="w wall">
-<div class="row bar"><h2 id="count"></h2><div class="row"><button id="open">Paste my harem</button><button class="main" id="auto" hidden>Auto-sort</button><button id="pick" aria-pressed="false">Select</button><button id="copyall">Copy commands</button></div></div>
-<div id="list" hidden><label for="paste">Paste your harem</label>
+<div class="row bar"><h2 id="count"></h2><div class="row"><button id="open">Paste my harem</button><button class="main" id="auto" hidden>Auto-sort</button><button id="pick" aria-pressed="false">Select</button><button id="copyall">Copy pic commands</button><button id="sortc">Sort commands</button></div></div>
+<div id="smp" class="box" hidden><b>Put your harem in this order on Mudae</b><p>These follow the groups, filters and sort you have on now. Send them one at a time, top to bottom.</p><div id="sml"></div></div>
+<div id="list" class="box" hidden><label for="paste">Paste your harem</label>
 <textarea id="paste" placeholder="Fairy Tail - 3/237&#10;#50 - Erza Scarlet 830 ka - https://mudae.net/uploads/…"></textarea>
-<p>Send <b>$mmais</b> in Discord. Mudae DMs you your harem with series and pic links, split over several messages. Copy each one in order and paste it here. They stack up, so tap Add once at the end. A plain $mm list works too, without the pics.</p><label for="pb">Put all of these in a bundle (optional)</label><input id="pb" list="dl-b" autocomplete="off" style="margin:6px 0 10px">
+<p>Send <b>$mmasi-</b> in Discord. Mudae DMs you your harem with series and pic links, split over several messages. Copy each one in order and paste it here. They stack up, so tap Add once at the end. A plain $mm list works too, without the pics.</p><label for="pb">Put all of these in a bundle (optional)</label><input id="pb" list="dl-b" autocomplete="off" style="margin:6px 0 10px">
 <p id="found" aria-live="polite" style="font-weight:800"></p><div class="row" style="margin-bottom:8px"><button class="go" id="clip" hidden>Paste next message</button><button id="wipe">Clear text</button></div><div class="row"><button class="main" id="add">Add these</button><button id="replace">Replace the board</button></div></div>
 <p id="nopic" hidden>Mudae’s pics can’t load in this version of the board. Open the downloaded file in your browser to see them.</p>
 <p id="sample">These are example characters. Paste your own list to replace them.</p>
@@ -78,7 +79,7 @@ header p{margin:8px 0 0;max-width:60ch}
 <div id="grid"></div><button id="more" hidden>Show more</button>
 </main>
 <div id="bulk" hidden><div><div class="row"><b id="bn"></b><div class="row"><button id="brm">Remove</button><button id="bx">Done</button></div></div>
-<div class="f"><select id="bf" aria-label="What to set"><option value="b">Bundle</option><option value="e">Matching set</option><option value="s">Series</option><option value="d">Media</option><option value="g">Add tag</option><option value="gx">Remove tag</option></select><input id="bv" list="dl-b" aria-label="Value" placeholder="Name it" autocomplete="off"><button id="ba">Set</button></div></div></div>
+<div class="f"><select id="bf" aria-label="What to set"><option value="b">Bundle</option><option value="e">Matching set</option><option value="s">Series</option><option value="d">Media</option><option value="g">Add tag</option><option value="gx">Remove tag</option><option value="note">Mudae note</option></select><input id="bv" list="dl-b" aria-label="Value" placeholder="Name it" autocomplete="off"><button id="ba">Set</button></div></div></div>
 <datalist id="dl-b"></datalist><datalist id="dl-e"></datalist><datalist id="dl-s"></datalist><datalist id="dl-d"></datalist><datalist id="dl-g"></datalist>
 <style>
 dialog{border:0;padding:0;margin:auto;width:min(760px,100%);max-width:100%;max-height:100dvh;background:var(--paper);color:var(--ink);overflow:auto}
@@ -92,6 +93,7 @@ dialog::backdrop{background:#24101ac9}
 canvas{width:100%;aspect-ratio:225/350;border:2px solid var(--ink);border-radius:12px;background:var(--v);touch-action:none;display:block;cursor:grab}
 input[type=range]{width:100%;padding:0;border:0;background:none;accent-color:var(--hot)}
 input[type=file]{width:100%;padding:6px;font-size:14px}
+#gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}#gal button{padding:0;overflow:hidden;border-radius:10px}#gal .pic{font-size:26px;border:0}#gal [aria-pressed=true]{outline:4px solid var(--hot);outline-offset:1px}
 .hero{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:14px;align-items:start}.hero .pic{border:2px solid var(--ink);border-radius:12px;overflow:hidden}
 .mr .pic{width:52px;font-size:20px;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
 .mr{display:grid;grid-template-columns:52px minmax(0,1fr) 110px 44px;gap:8px;align-items:center;margin-top:8px}.mr b{overflow-wrap:anywhere}.mr button{padding:0}
@@ -104,7 +106,12 @@ input[type=file]{width:100%;padding:6px;font-size:14px}
 </style>
 <dialog id="dlg" aria-labelledby="dn"><div class="top"><h2 id="dn"></h2><div class="row" style="flex:none;flex-wrap:nowrap"><button id="next">Next</button><button id="close">Done</button></div></div><div class="in">
 <section><h3>Mudae's matching pics</h3><div class="hero"><div class="pic" id="big"></div><div><p id="how"></p><a class="go" id="site" target="_blank" rel="noopener"></a></div></div>
-<h3 style="margin-top:16px">Their matching set</h3><label id="setl">Set name<input id="setn" autocomplete="off"></label>
+<h3 style="margin-top:16px">All their pics</h3><p>Send this in Discord, copy what Mudae DMs you, then paste it here. Tap a pic to use it.</p>
+<div class="cmd"><code id="c5"></code><button data-c="c5">Copy</button></div>
+<div class="row" style="margin:8px 0"><button class="go" id="gclip" hidden>Paste their pics</button><button id="gwipe" hidden>Clear pics</button></div>
+<input id="gp" aria-label="Paste their pics" placeholder="Or press and hold here to paste" autocomplete="off">
+<p id="gsay" aria-live="polite" style="margin:8px 0;font-weight:800"></p><div id="gal"></div>
+<h3 style="margin-top:20px">Their matching set</h3><label id="setl">Set name<input id="setn" autocomplete="off"></label>
 <div id="mem"></div><p id="also" hidden></p>
 <div class="two" style="margin-top:10px"><label>Add from your harem<select id="pair"></select></label><label id="shotl" hidden>Fill from a screenshot<input type="file" id="shot" accept="image/*"></label></div>
 <p style="margin-top:8px">Type the number shown under the pic on mudae.net, or paste the pic’s link to see it here too. When you’re happy, send these to Mudae one at a time to change the pics.</p>
@@ -185,7 +192,7 @@ const face=c=>{const u=c.o||(/^https:\/\//.test(c.r||'')?c.r:'');return esc([...
 const tint=c=>{const f=COL[col(c)][2];return `style="background:${f};color:${inkOn(f)}"`};
 document.addEventListener('error',e=>{if(e.target.tagName==='IMG'){if(/^https/.test(e.target.src)&&window.claude)$('nopic').hidden=false;e.target.remove()}},true);
 const cardH=(c,i)=>{return `<button class="card" data-i="${i}"${picking?` aria-pressed="${picked.has(c)}"`:''}><div class="pic" ${tint(c)}>${face(c)}${c.o&&c.m!=null?`<b>${c.m}%</b>`:c.k?`<b>Pic ${esc(c.k)}</b>`:''}</div><span>${esc(c.n)}<small>${esc(c.e&&S.by!=='e'?c.e:c.s)}</small></span></button>`};
-function grid(){const q=$('q').value.toLowerCase(),f=$('show').value,k=S.by;
+function grid(){$('smp').hidden=true;const q=$('q').value.toLowerCase(),f=$('show').value,k=S.by;
  let L=S.list.map((c,i)=>[c,i]).filter(([c])=>[c.n,c.s,c.b,c.d,c.e,...(c.g||[])].join(' ').toLowerCase().includes(q)&&(f===''||has(c)===(f==='1')));
  if(S.sort)L.sort(([a],[b])=>S.sort==='n'?a.n.localeCompare(b.n):S.sort==='p'?has(a)-has(b):(b.o?b.m??0:-1)-(a.o?a.m??0:-1));
  $('count').textContent=`${S.list.filter(has).length} of ${S.list.length} matched`;$('sample').hidden=!S.sample;
@@ -207,16 +214,23 @@ function vibe(){const C=COL[S.col];document.documentElement.style.setProperty('-
 let run=0;async function rebake(){const me=++run,k=document.createElement('canvas');k.width=225;k.height=350;const x=k.getContext('2d',{willReadFrequently:true});for(const c of S.list)if(c.i){try{const im=await load(c.i);if(me!==run)return;bake(x,im,c)}catch{}}grid();save()}
 function info(){const c=cur,q=query(c),e=encodeURIComponent(q);$('qs').textContent=q;
  $('links').innerHTML=[['Pinterest','https://www.pinterest.com/search/pins/?q='+e],['Google Images','https://www.google.com/search?udm=2&safe=active&q='+e],['Zerochan','https://www.zerochan.net/search?q='+encodeURIComponent(c.n)]].map(([n,u])=>`<a class="go" target="_blank" rel="noopener" href="${esc(u)}">${n}</a>`).join('');
- const[a]=cmds(c),b=[c,...mates(c)].map(o=>cmds(o)[1]).filter(Boolean).join('\n');$('c1').textContent=a||`$ai ${c.n} $ (Imgur link)`;const id=idOf(c);$('site').href=id?`https://mudae.net/character/${id}/${encodeURIComponent(c.n)}`:'https://www.google.com/search?q='+encodeURIComponent(['mudae.net character',c.n,c.s].filter(Boolean).join(' '));$('site').textContent=id?'Open their pics':'Search for their page';$('how').textContent=id?'On their page, open the image filter and tap Matched. Open a pic to see every match it has.':'No pic link for this one yet, so this searches for their mudae.net page. Paste your $mmais list to get exact pages.';$('big').style.background=COL[col(c)][2];$('big').style.color=inkOn(COL[col(c)][2]);$('big').innerHTML=face(c);$('c4').textContent=c.s?'$imab '+c.s:'$imab (series)';document.querySelector('[data-c=c4]').disabled=!c.s;$('c3').textContent=b||`$c ${c.n} $ (number)`;
+ const[a]=cmds(c),b=[c,...mates(c)].map(o=>cmds(o)[1]).filter(Boolean).join('\n');$('c1').textContent=a||`$ai ${c.n} $ (Imgur link)`;const id=idOf(c);$('site').href='https://mudae.net/character/'+(id?id+'/':'')+encodeURIComponent(c.n);$('site').textContent='Open their mudae.net page';$('how').innerHTML='On their page, open the image filter and tap Matched. Open a pic to see every match it has.'+(id?'':` If the page doesn’t open, <a target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(['mudae.net character',c.n,c.s].filter(Boolean).join(' '))}">search for it</a>.`);$('c5').textContent='$imsi- '+c.n;gal();$('big').style.background=COL[col(c)][2];$('big').style.color=inkOn(COL[col(c)][2]);$('big').innerHTML=face(c);$('c4').textContent=c.s?'$imab '+c.s:'$imab (series)';document.querySelector('[data-c=c4]').disabled=!c.s;$('c3').textContent=b||`$c ${c.n} $ (number)`;
  document.querySelector('[data-c=c1]').disabled=!a;document.querySelector('[data-c=c3]').disabled=!b}
 function draw(){const on=!!img;for(const i of['zoom','clear'])$(i).disabled=!on;$('tint').disabled=!on||!col(cur);$('save').hidden=!on||!(dl||!window.claude);
  if(on){bake(cx,img,cur);$('score').textContent=say(cur.m)}else{cx.clearRect(0,0,225,350);$('score').textContent=''}}
+// Mudae's own pic list for a character: each link goes to whoever owns that mudae.net folder.
+const pics=t=>{const by=new Map(),ids=new Map(S.list.map(c=>[idOf(c),c]));ids.delete(undefined);let to=cur;
+ for(const l of t.split(/\r?\n/))for(const m of l.matchAll(/https?:\/\/[^\s<>()]+/g)){const u=fixUrl(m[0]),id=u.match(/^https:\/\/mudae\.net\/uploads\/(\d+)\//)?.[1];
+  if(!id&&!/\.(png|jpe?g|gif|webp)$/i.test(u))continue;if(id){const mine=idOf(cur);to=ids.get(id)||(!mine||mine===id?cur:null);if(to===cur&&!mine){cur.r=u;ids.set(id,cur)}}if(!to)continue;
+  to.q??=[];if(to.q.some(x=>x[1]===u))continue;const n=+l.match(/^\s*[*_`]*#?(\d{1,3})\s*[.):\/-]/)?.[1]||to.q.length+1;to.q.push([n,u]);by.set(to,(by.get(to)||0)+1)}return by};
+const gal=()=>{const q=cur.q||[];$('gwipe').hidden=!q.length;$('gal').innerHTML=q.map(([n,u],i)=>`<button data-i="${i}" aria-label="Pic ${n}" aria-pressed="${cur.r===u}"><div class="pic" ${tint(cur)}>${n}<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer"><b>${n}</b></div></button>`).join('')};
+const addPics=t=>{const by=pics(t);$('gsay').textContent=by.size?'Added '+[...by].map(([c,n])=>`${n} for ${c.n}`).join(', ')+'.':t.includes('http')?'Those pics are already here, or belong to someone who isn’t on your board.':'No pic links in that. Copy the message with the mudae.net links.';setUI();info();save()};
 function setUI(){const c=cur,M=[c,...mates(c)];$('setl').hidden=!c.e;$('setn').value=c.e||'';
  $('mem').innerHTML=M.map(o=>{const i=S.list.indexOf(o);return `<div class="mr"><div class="pic" ${tint(o)}>${face(o)}</div><b>${esc(o.n)}</b><input data-i="${i}" id="k${i}" placeholder="No. or link" aria-label="Pic number or link for ${esc(o.n)}" value="${esc(o.k||'')}" autocomplete="off">${c.e?`<button data-i="${i}" aria-label="Take ${esc(o.n)} out of the set">✕</button>`:''}</div>`}).join('');
  const near=o=>(o.s&&o.s===c.s?2:0)+(o.b&&o.b===c.b?1:0);
  $('pair').innerHTML='<option value="">Choose…</option>'+S.list.filter(o=>!M.includes(o)).sort((a,b)=>near(b)-near(a)||a.n.localeCompare(b.n)).map(o=>`<option value="${S.list.indexOf(o)}">${esc(o.n)}${o.s?' · '+esc(o.s):''}</option>`).join('')}
 const join=o=>{if(!cur.e){if(o.e)return cur.e=o.e;let n=cur.n+' set',i=2;while(S.list.some(x=>x.e===n))n=`${cur.n} set ${i++}`;cur.e=n}o.e=cur.e};
-async function show(c){cur=c;img=null;$('dn').textContent=c.n;$('imgur').value=c.u||'';$('also').hidden=true;$('shot').value='';$('zoom').value=c.z||1;$('tint').value=c.t||0;$('file').value='';
+async function show(c){cur=c;img=null;$('dn').textContent=c.n;$('imgur').value=c.u||'';$('also').hidden=true;$('gsay').textContent='';$('gp').value='';$('shot').value='';$('zoom').value=c.z||1;$('tint').value=c.t||0;$('file').value='';
  setUI();$('eb').value=c.b||'';$('es').value=c.s||'';$('ed').value=c.d||'';$('eg').value=(c.g||[]).join(', ');info();draw();if(!$('dlg').open)$('dlg').showModal();if(c.i){try{const m=await load(c.i);if(cur===c){img=m;draw()}}catch{}}}
 const mode=on=>{picking=on;picked.clear();$('bulk').hidden=!on;document.body.classList.toggle('sel',on);$('pick').setAttribute('aria-pressed',on);$('pick').textContent=on?'Stop selecting':'Select';grid()};
 $('grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
@@ -229,8 +243,8 @@ const toTop=()=>{const y=$('grid').getBoundingClientRect().top-document.querySel
 $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.g;S.only=i<0?'':G[i][0]||'\0';lim=120;grid();toTop();save()};
 $('sort').onchange=e=>{S.sort=e.target.value;grid();save()};
 $('pick').onclick=()=>mode(!picking);$('bx').onclick=()=>mode(false);
-$('bf').onchange=e=>{$('bv').setAttribute('list','dl-'+e.target.value[0]);$('bv').value=''};
-$('ba').onclick=()=>{const k=$('bf').value,v=canon(k[0],$('bv').value);if(!picked.size)return toast('Tap some characters first');if(!v&&k[0]==='g')return toast('Type a tag first');const undo=snap(),n=picked.size;
+$('bf').onchange=e=>{$('ba').textContent=e.target.value==='note'?'Copy':'Set';$('bv').setAttribute('list','dl-'+e.target.value[0]);$('bv').value=''};
+$('ba').onclick=()=>{const k=$('bf').value;if(k==='note'){const t=$('bv').value.trim().replace(/\$/g,'');if(!picked.size||!t)return toast('Pick characters and type a note');return copy(chunk([...picked].map(c=>c.n),()=>'$n ',' $ '+t).join('\n'))}const v=canon(k[0],$('bv').value);if(!picked.size)return toast('Tap some characters first');if(!v&&k[0]==='g')return toast('Type a tag first');const undo=snap(),n=picked.size;
  for(const c of picked){if(k==='g')c.g=tags([...(c.g||[]),v]);else if(k==='gx')c.g=(c.g||[]).filter(t=>t!==v);else c[k]=v}$('bv').value='';picked.clear();grid();save();toast(`${n} updated`,undo)};
 $('brm').onclick=()=>{if(!picked.size)return toast('Tap some characters first');const was=S.list,n=picked.size;S.list=was.filter(c=>!picked.has(c));mode(false);save();toast(`${n} removed`,()=>{S.list=was;grid();save()})};
 for(const[id,k]of[['eb','b'],['es','s'],['ed','d'],['eg','g']])$(id).onchange=e=>{cur[k]=k==='g'?tags(e.target.value):canon(k,e.target.value);info();save()};
@@ -266,6 +280,17 @@ $('add').onclick=()=>put(false);$('replace').onclick=()=>put(true);
 $('copyall').onclick=()=>{const a=S.list.flatMap(cmds).filter(Boolean);a.length?copy(a.join('\n')):toast('Add an Imgur link or pic number to a character first')};
 $('close').onclick=()=>$('dlg').close();$('dlg').onclose=()=>{cur=null;img=null;grid();save()};
 $('pair').onchange=e=>{const o=S.list[e.target.value];if(e.target.value===''||!o)return;join(o);setUI();info();save()};
+$('gclip').hidden=!!window.claude||!navigator.clipboard?.readText;
+$('gclip').onclick=async()=>{try{addPics(await navigator.clipboard.readText())}catch{toast('Your browser blocked that. Press and hold in the box to paste.')}};
+$('gp').addEventListener('paste',e=>{const t=e.clipboardData?.getData('text/plain');if(t){e.preventDefault();addPics(t)}});
+$('gp').oninput=e=>{if(e.target.value.includes('http')){addPics(e.target.value);e.target.value=''}};
+$('gwipe').onclick=()=>{const c=cur,q=c.q;delete c.q;$('gsay').textContent='';info();save();toast('Pics cleared',()=>{c.q=q;if(cur===c)info();save()})};
+$('gal').onclick=e=>{const b=e.target.closest('button');if(!b)return;const[n,u]=cur.q[b.dataset.i];cur.r=u;cur.k=String(n);setUI();info();save()};
+// Splits long name lists so each command fits in one Discord message.
+const chunk=(names,head,tail='')=>{const out=[];let c=[];for(const n of names){if(c.length&&(head(out.length,out.prev)+[...c,n].join(' $ ')+tail).length>1900){out.push(head(out.length,out.prev)+c.join(' $ ')+tail);out.prev=c.at(-1);c=[]}c.push(n)}if(c.length)out.push(head(out.length,out.prev)+c.join(' $ ')+tail);return out};
+const order=()=>[...new Set(G.flatMap(([n,x])=>S.only===''||S.only===(n||'\0')?x.map(([c])=>c.n):[]))];
+$('sortc').onclick=()=>{const p=$('smp');p.hidden=!p.hidden;if(p.hidden)return;$('sml').innerHTML=chunk(order(),(i,prev)=>i?`$smpos ${prev} $ `:'$sm ').map((t,i)=>`<div class="cmd"><code style="max-height:96px;overflow:auto">${esc(t)}</code><button data-i="${i}">Copy</button></div>`).join('')};
+$('sml').onclick=e=>{const b=e.target.closest('button');if(b)copy(b.previousElementSibling.textContent)};
 $('setn').onchange=e=>{const v=e.target.value.trim().slice(0,80),M=[cur,...mates(cur)];if(v)for(const o of M)o.e=v;setUI();info();save()};
 $('mem').oninput=e=>{const o=S.list[e.target.dataset.i];v=e.target.value.trim();if(/^https?:\/\//.test(v)){o.r=fixUrl(v);e.target.value=o.k||'';setUI()}else o.k=v.replace(/\D/g,'');info();save()};
 $('mem').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=S.list[b.dataset.i],M=[cur,...mates(cur)];delete o.e;if(M.length<3)for(const x of M)delete x.e;setUI();info();save()};
